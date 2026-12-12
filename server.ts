@@ -13,7 +13,7 @@ import {
   formatOrderTicket,
   sendOrderAlert,
 } from './lib/telegram';
-import type { AddonOption, CartItem, OrderRecord, PaymentMethod, ShopSpecial } from './src/types';
+import type { AddonOption, CartItem, Category, OrderRecord, PaymentMethod, ShopSpecial } from './src/types';
 
 dotenv.config({ path: '.env.local' });
 dotenv.config();
@@ -68,12 +68,18 @@ async function getShop(slug: string): Promise<DbShop> {
 }
 
 function mapMenuItem(item: DbMenuItem) {
+  const legacyCategory = item.category.trim().toLowerCase();
+  const category: Category = legacyCategory === 'drinks' || legacyCategory === 'drink'
+    ? 'Drinks'
+    : legacyCategory === 'sides' || legacyCategory === 'snacks' || legacyCategory === 'snack'
+      ? 'Snacks'
+      : 'Food';
   return {
     id: item.id,
     name: item.name,
     desc: item.description || '',
     price: Number(item.price),
-    category: item.category,
+    category,
     image: item.image_url || '',
     inStock: item.is_available,
     addons: Array.isArray(item.addons) ? item.addons : [],
@@ -465,7 +471,10 @@ app.post('/api/orders', async (req, res) => {
     }
     if (shop.sms_enabled && shop.owner_phone) {
       const smsMessage = `New ${shop.name} Order #${String(row.order_code)}: GHS ${Number(row.total_amount).toFixed(2)} (${String(row.payment_method).toUpperCase()}) - ${String(row.delivery_landmark)}. Open Telegram to accept.`;
-      void sendVendorBackupSms(shop.owner_phone, smsMessage);
+      // Await the provider request so Vercel doesn't freeze the function before
+      // the backup alert is handed off. The helper catches its own failures, so
+      // a failed SMS never affects the already-created order.
+      await sendVendorBackupSms(shop.owner_phone, smsMessage);
     }
     res.status(201).json({ order: publicOrder, telegramNotified, telegramNotificationError });
   } catch (error) { sendError(res, error, 'Could not place your order.'); }

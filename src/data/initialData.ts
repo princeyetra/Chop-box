@@ -8,7 +8,7 @@ export const INITIAL_MENU_ITEMS: MenuItem[] = [
   {
     id: 'jollof-chicken',
     name: 'Smoky Party Jollof & Chicken',
-    category: 'Rice & Jollof',
+    category: 'Food',
     price: 45.0,
     image: '/images/jollof.jpg',
     desc: 'Firewood-style smoky Ghanaian Jollof rice served with spiced grilled chicken, crisp slaw, and sweet plantain.',
@@ -17,7 +17,7 @@ export const INITIAL_MENU_ITEMS: MenuItem[] = [
   {
     id: 'waakye-special',
     name: 'Waakye Special & Beef',
-    category: 'Rice & Jollof',
+    category: 'Food',
     price: 50.0,
     image: '/images/waakye.jpg',
     desc: 'Slow-cooked sorghum leaf rice & beans with tender stewed beef, boiled egg, gari, and golden plantain.',
@@ -26,7 +26,7 @@ export const INITIAL_MENU_ITEMS: MenuItem[] = [
   {
     id: 'suya-skewers',
     name: 'Spicy Beef Suya & Yam Fries',
-    category: 'Grills',
+    category: 'Food',
     price: 55.0,
     image: '/images/chicken-wings.jpg',
     desc: 'Flame-charred beef skewers dusted in toasted peanut yaji spice with red onions and crisp yam fries.',
@@ -35,7 +35,7 @@ export const INITIAL_MENU_ITEMS: MenuItem[] = [
   {
     id: 'tilapia-banku',
     name: 'Grilled Tilapia & Banku',
-    category: 'Grills',
+    category: 'Food',
     price: 75.0,
     image: '/images/tilapia.jpg',
     desc: 'Whole charcoal-grilled tilapia paired with smooth banku dumplings and fresh green kpapkpo shito.',
@@ -44,7 +44,7 @@ export const INITIAL_MENU_ITEMS: MenuItem[] = [
   {
     id: 'crispy-burger',
     name: 'Crispy Shito Chicken Burger',
-    category: 'Burgers',
+    category: 'Food',
     price: 45.0,
     image:
       'https://images.unsplash.com/photo-1632203171982-cc0df6e9ceb4?auto=format&fit=crop&w=800&q=80',
@@ -66,9 +66,8 @@ export const INITIAL_CART: CartItem[] = [];
 
 export const CATEGORY_FILTERS: { label: CategoryFilter; icon: string }[] = [
   { label: 'All', icon: 'restaurant' },
-  { label: 'Rice & Jollof', icon: 'rice_bowl' },
-  { label: 'Grills', icon: 'outdoor_grill' },
-  { label: 'Burgers', icon: 'lunch_dining' },
+  { label: 'Food', icon: 'rice_bowl' },
+  { label: 'Snacks', icon: 'cookie' },
   { label: 'Drinks', icon: 'local_bar' },
 ];
 

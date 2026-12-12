@@ -18,7 +18,7 @@ interface DishEditorSheetProps {
   onDelete?: (id: string) => void;
 }
 
-const CATEGORIES: Category[] = ['Rice & Jollof', 'Grills', 'Burgers', 'Drinks'];
+const CATEGORIES: Category[] = ['Food', 'Snacks', 'Drinks'];
 
 interface PhotoSearchResult {
   id: string;
@@ -36,7 +36,7 @@ export function DishEditorSheet({
 }: DishEditorSheetProps) {
   const [name, setName] = useState('');
   const [price, setPrice] = useState('');
-  const [category, setCategory] = useState<Category>('Rice & Jollof');
+  const [category, setCategory] = useState<Category>('Food');
   const [desc, setDesc] = useState('');
   const [addons, setAddons] = useState<AddonOption[]>([]);
   const [newAddonName, setNewAddonName] = useState('');
@@ -66,7 +66,7 @@ export function DishEditorSheet({
       } else {
         setName('');
         setPrice('');
-        setCategory('Rice & Jollof');
+        setCategory('Food');
         setDesc('');
         setAddons([]);
         setPhotoPreview('');

@@ -1,4 +1,4 @@
-export type Category = 'Rice & Jollof' | 'Grills' | 'Burgers' | 'Drinks' | 'Sides';
+export type Category = 'Food' | 'Snacks' | 'Drinks';
 
 export type CategoryFilter = 'All' | Category;
 
