@@ -1,0 +1,42 @@
+{
+  "name": "react-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run compile:server && cross-env NODE_ENV=development node server.mjs",
+    "compile:server": "esbuild server.ts --bundle --packages=external --platform=node --format=esm --target=node22 --outfile=server.mjs",
+    "build": "tsc --noEmit && next build && npm run compile:server",
+    "start": "cross-env NODE_ENV=production node server.mjs",
+    "test": "node --test tests/sms.test.mjs",
+    "clean": "node -e \"const fs=require('node:fs');fs.rmSync('.next',{recursive:true,force:true});fs.rmSync('server.mjs',{force:true})\"",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@paystack/inline-js": "^2.28.4",
+    "@supabase/supabase-js": "^2.120.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "next": "^16.5.1",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "cross-env": "^7.0.3",
+    "esbuild": "^0.28.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}

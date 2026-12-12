@@ -1,0 +1,11 @@
+node_modules/
+.next/
+build/
+dist/
+server.mjs
+coverage/
+*.tsbuildinfo
+.DS_Store
+*.log
+.env*
+!.env.example

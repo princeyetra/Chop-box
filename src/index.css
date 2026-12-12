@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm-orange: #F97316;
+  --color-apricot: #FFEDD5;
+  --color-cream-canvas: #FAF8F5;
+  --color-charcoal: #1C1917;
+  --color-status-open: #16A34A;
+  --color-status-open-container: #C5FFC8;
+  --color-on-status-open-container: #002109;
+
+  --color-light-primary: #F97316;
+  --color-light-on-primary: #1C1917;
+  --color-light-primary-container: #FFEDD5;
+  --color-light-on-primary-container: #341100;
+  --color-light-secondary: #504534;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFEED9;
+  --color-light-on-secondary-container: #231A0C;
+  --color-light-surface: #FAF8F5;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F7EFEB;
+  --color-light-surface-container: #E9E1DD;
+  --color-light-surface-container-high: #CCC5C2;
+  --color-light-on-surface: #1C1917;
+  --color-light-on-surface-variant: #625D5B;
+  --color-light-outline: #7B7673;
+  --color-light-outline-variant: #E9E1DD;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+
+  --font-display: "Alata", sans-serif;
+  --font-headline: "Alata", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 20px;
+  --spacing-section: 24px;
+  --spacing-page-margin: 16px;
+
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.sheet-animate {
+  animation: slideUp 260ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-animate {
+    animation: none;
+  }
+}

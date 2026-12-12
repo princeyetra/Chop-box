@@ -1,0 +1,6 @@
+{
+  "name": "ChopBox Kitchen",
+  "description": "Mobile-first food delivery storefront and vendor quick dashboard for ChopBox Kitchen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
