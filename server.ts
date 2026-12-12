@@ -18,7 +18,8 @@ import type { AddonOption, CartItem, OrderRecord, PaymentMethod, ShopSpecial } f
 dotenv.config({ path: '.env.local' });
 dotenv.config();
 
-const app = express();
+export const expressApiApp = express();
+const app = expressApiApp;
 const port = Number(process.env.PORT || 3000);
 const cookieName = 'chopbox_manage';
 const pinAttempts = new Map<string, { count: number; lockedUntil: number }>();
@@ -543,4 +544,10 @@ async function start(): Promise<void> {
   app.listen(port, '0.0.0.0', () => console.log(`ChopBox app listening on http://localhost:${port}`));
 }
 
-start().catch((error) => { console.error(error); process.exit(1); });
+const isDirectExecution = process.argv[1]
+  ? path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))
+  : false;
+
+if (isDirectExecution) {
+  start().catch((error) => { console.error(error); process.exit(1); });
+}
